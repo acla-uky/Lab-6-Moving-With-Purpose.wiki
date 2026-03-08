@@ -1,17 +1,24 @@
 Welcome to the Lab-6-Moving-With-Purpose wiki!
 # Laboratory Report for Lab 5 of BAE305 Spring 2026
-# Lab 5 – Transistors As Switches
+# Lab 6 – Moving with Purpose: Sensing and Mobility for Basic Robot Applications
 By: Ada Lasley and Allison Lundy
 
-Submitted 3-3-2026
+Submitted 3-9-2026
 # Introduction
-
+The purpose of this lab was to familiarize ourselves with sensor-based equipment. This was completed with two different circuits. One allowed for the function of the sensor to be seen through a serial monitor only while the other had a physical aspect of two motors for visualization. This lab allowed us to practice with code as well as the circuit components mentioned even though it was not finished in lab time. 
 
 # Methods/Tests
+First, we had to build a working circuit with an ultrasonic sensor. The circuit we made was based on the diagram provided in the lab manual as shown below. 
 
-UNMODIFIED CODES: 
+<p align="center">
+<img width="230" height="104" alt="Screenshot 2026-03-08 at 2 22 05 PM" src="https://github.com/user-attachments/assets/90450385-22be-46d9-bdc7-c759758dd07d" />
+<br>
+  <em>
+  <br> Image 1. Reference Circuit 1 diagram </em>
+</p>
 
-The original code from the Arduino Project Hub
+Having a functional circuit, we were able to connect the redBoard to ArduinoIDE and begin seeing how the sensor worked. Through the serial monitor display and code (given below) that was provided by <em> Arduino Project Hub </em>, we were able to see the resolution of the system and compare the readings to truly measured values.  
+
 ```c++
 /*
  * HC-SR04 example sketch
@@ -47,7 +54,23 @@ void loop() {
 }
 
 ``` 
-ORIGINAL MOTOR TEST CODE FROM ARDUINO SITE
+ <p align="center">
+ <em> *The original code from the Arduino Project Hub* </em>
+<br>
+</p>
+
+Then, we added on to the original circuit by adding a set of motors. A reference circuit can be seen below; however, we built our circuit excluding the sliding switch and with the redBoard connected to pins 6 and 7. 
+
+<p align="center">
+<img width="466" height="371" alt="Screenshot 2026-03-08 at 2 53 25 PM" src="https://github.com/user-attachments/assets/c4290be7-d013-4211-afdf-d7ac4639c798" />
+<br> 
+<em> 
+<br> Image 2. Circuit 2 (motors) reference diagram </em>
+</p>
+
+
+Once this circuit was built, the code (shown below) given by <em> SparkFun Electronic </em> was used to test the functionality of the motors separate from the ultrasonic sensor. 
+
 ```c++
 /*
   SparkFun Inventor’s Kit
@@ -210,21 +233,29 @@ void leftMotor(int motorSpeed)                        //function for driving the
   analogWrite(PWMB, abs(motorSpeed));                 //now that the motor direction is set, drive it at the entered speed
 }
 ```
-
-
-
-
-
-
 <p align="center">
-<img width="482" height="521" alt="Screenshot 2026-03-01 at 10 06 25 PM" src="https://github.com/user-attachments/assets/f03ad8fc-ed4d-44d7-9f2d-9eb44a46735b" />
-<br>
-  <em>
-  <br> Image 7. Reference diagram for circuit 4 with the motors </em>
-</p>
+*Code given to test the motor* </p>
 
+This code was then modified so that commands could be sent for certain speeds and directions that we had chosen. 
+
+Lastly, we tried to integrate the two sets of code so that too close of a distance would stop the running motors without an additional command. Due to lack of time, we did not fully finish this step. More comments will be made about this process on the next lab report.
 
 # Results
+
+<p align="center">
+<img width="462" height="604" alt="Screenshot 2026-03-08 at 2 07 17 PM" src="https://github.com/user-attachments/assets/93fffd5b-d13f-4d96-8637-d6daa9128ef1" />
+<br>
+  <em>
+  <br> Image #. Circuit with motors connected </em>
+</p>
+
+<p align="center">
+<img width="299" height="446" alt="Screenshot 2026-03-08 at 2 08 23 PM" src="https://github.com/user-attachments/assets/35444342-8073-4206-9f12-eb025384ffbb" />
+<br>
+  <em>
+  <br> Image #. Circuit with ultrasonic sensor only  connected </em>
+</p>
+
 
 In order to create the groundwork for being able to read distances through the serial monitor, first we created this simple circuit with the ultrasonic sensor.
 
