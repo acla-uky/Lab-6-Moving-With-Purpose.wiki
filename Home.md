@@ -226,9 +226,9 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 # Results
 
-EDITED CODES:
+In order to create the groundwork for being able to read distances through the serial monitor, first we created this simple circuit with the ultrasonic sensor.
 
-Code for part 1, changed digital pins
+In the provided schematic, the trig pin of the sensor was connected to pin 11 and the echo pin was connected to pin 12, so we modified Code 1 to reflect these pin connections. 
 
 ```c++
 const int trigPin = 11; //trig pin connected to pin 11
@@ -257,6 +257,12 @@ void loop() {
 }
 
 ```
+Using this code, we were able to successfully observe a live feed of changing distances in the serial monitor.
+
+Next, we constructed the motor portion of the circuit with the motor driver and two motors. 
+
+While the original motor test code had a switch portion, we were not using a switch in this lab. Therefore, we removed that section from the motor test code. 
+
 EDITED MOTOR TEST CODE, switch functions removed
 ```c++
 //the right motor will be controlled by the motor A pins on the motor driver
@@ -400,6 +406,10 @@ void leftMotor(int motorSpeed)                        //function for driving the
   analogWrite(PWMB, abs(motorSpeed));                 //now that the motor direction is set, drive it at the entered speed
 }
 ```
+Using this code, we were able to verify that both motors worked and could turn forwards, backwards, and in opposite directions to each other.
+
+Next, our goal was to be able to send commands to the serial port to move both motors with at least 3 different speeds while stopping if the distance read by the sensor was less than 10 cm. We chose to do this by having the user input a string of `"direction[space]speed[space]", where the program would take this string, split it up into separate direction and speed strings, and then assign a motor direction and speed based on these string identities. In order to make sure that the motors would only run at a sensed distance of over 10 cm, we replaced the `if(true)` statement in the motor test code with an 'if(distance > 10)` statement, meaning that the loop would only run if the sensors detected the robot was far enough away from the obstacle.
+
 
 UNFINISHED CODE THAT DIDN'T WORK
 ```c++
@@ -595,7 +605,14 @@ if (speedInput == "fast")                           //if user inputs fast, set s
       return newMotor;
 }
 ```
+In order to convert the second string segment into a readable motor speed, we created a function with an if-elseif statement at the very end where the function-specific variable `newMotor` would be set to different values depending on the contents of `speedInput` (the speed section of the string). This variable `newMotor` would then be called in the main loop by ` motor = decSpeed(speedInput);`, setting the main code variable `motor` equal to the numerical motor value, and using this variable as the speed in the if-elseif statement that reads the motor direction and outputs motor behavior. 
 
+While this logic of reading the string, converting it into a motor value in a function, and then calling it as a variable in the main function should be sound, our group was unable to get this code to work during the lab time, and the code as shown above is as far as we got. While it was able to read distances and output them in the serial monitor, we had trouble actually getting the motors to move. We suspect that this is due to some kind of nested bracket issue that is responsible for the code not being read correctly. For debugging purposes, we put several string outputs to the serial monitor in order to diagnose which parts of the code were actually being executed. While we were trying to fix the code, we reached several different states of failure to complete the objective, including but not limited to:
+- the serial monitor not registering user inputs at all and only showing a scrolling line of read distances
+- the code not assigning a motor speed or direction even when the serial monitor acknowledged the correct speedInput and botDirection strings
+- the motor speed being set to 0 even when the serial monitor acknowledged the speedInput string as being fast, medium, or slow
+
+These specific errors caused us to believe that our issues were somewhere with the logic, as it was clear that certain parts of the code were just not connecting in the way that we had intended, and there was likely some issue with brackets or failing to complete an if-elseif statement.
 
 # Discussion
 
