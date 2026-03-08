@@ -653,6 +653,6 @@ These specific errors caused us to believe that our issues were somewhere with t
 
 
 # Conclusion
-
+In summary, there was much to be gained from this lab experience-wise. While we did not technically finish all of the tasks at hand in the time frame, this was an opportunity to troubleshoot code and circuit issues. This will also help us avoid similar mistakes if we need to make similar circuits in the future. Lab 6 allowed us to gain familiarity with sensor and motor components as well as code. 
 
 
