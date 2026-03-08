@@ -5,7 +5,7 @@ By: Ada Lasley and Allison Lundy
 
 Submitted 3-9-2026
 # Introduction
-The purpose of this lab was to familiarize ourselves with sensor-based equipment, motors, and integration. This was completed with two different circuits. One allowed for the function of the sensor to be seen through a serial monitor only while the other had a physical aspect of two motors for visualization. This lab allowed us to practice with code as well as the circuit components mentioned even though it was not finished in lab time. 
+The purpose of this lab was to familiarize ourselves with sensor-based equipment, motors, and how to integrate them using Arduino IDE. This was completed with two different circuits. One allowed for an ultrasonic sensor's continuous distance readings to be seen through a serial monitor only while the other had two physical motors that would be controlled using code. This lab allowed us to practice with code as well as the circuit components mentioned even though we were not able to finish a successful integration in lab time. 
 
 # Methods/Tests
 First, we had to build a working circuit with an ultrasonic sensor. The circuit we made was based on the diagram provided in the lab manual as shown below. 
@@ -55,7 +55,7 @@ void loop() {
 
 ``` 
  <p align="center">
- <em> *The original code from the Arduino Project Hub* </em>
+ <em> *The original code for Part One from the Arduino Project Hub* </em>
 <br>
 </p>
 
@@ -242,7 +242,7 @@ void leftMotor(int motorSpeed)                        //function for driving the
 }
 ```
 <p align="center">
-*Code given to test the motor* </p>
+*Code given to test the motor in Part Two* </p>
 
 This code was then modified so that commands could be sent for certain speeds and directions that we had chosen. 
 
@@ -250,22 +250,15 @@ Lastly, we tried to integrate the two sets of code so that too close of a distan
 
 # Results
 
-<p align="center">
-<img width="462" height="604" alt="Screenshot 2026-03-08 at 2 07 17 PM" src="https://github.com/user-attachments/assets/93fffd5b-d13f-4d96-8637-d6daa9128ef1" />
-<br>
-  <em>
-  <br> Image #. Circuit with motors connected </em>
-</p>
+In order to create the groundwork for being able to read distances through the serial monitor, first we created this simple circuit with the ultrasonic sensor.
 
 <p align="center">
 <img width="299" height="446" alt="Screenshot 2026-03-08 at 2 08 23 PM" src="https://github.com/user-attachments/assets/35444342-8073-4206-9f12-eb025384ffbb" />
 <br>
   <em>
-  <br> Image #. Circuit with ultrasonic sensor only  connected </em>
+  <br> Image 4. Circuit with ultrasonic sensor connected </em>
 </p>
 
-
-In order to create the groundwork for being able to read distances through the serial monitor, first we created this simple circuit with the ultrasonic sensor.
 
 In the provided schematic, the trig pin of the sensor was connected to pin 11 and the echo pin was connected to pin 12, so we modified Code 1 to reflect these pin connections. 
 
@@ -296,9 +289,18 @@ void loop() {
 }
 
 ```
+<p align="center">
+*The Part One code with edited digital pins.* </p>
 Using this code, we were able to successfully observe a live feed of changing distances in the serial monitor.
 
 Next, we constructed the motor portion of the circuit with the motor driver and two motors. 
+
+<p align="center">
+<img width="462" height="604" alt="Screenshot 2026-03-08 at 2 07 17 PM" src="https://github.com/user-attachments/assets/93fffd5b-d13f-4d96-8637-d6daa9128ef1" />
+<br>
+  <em>
+  <br> Image 5. Circuit with motors connected. </em>
+</p>
 
 While the original motor test code had a switch portion, we were not using a switch in this lab. Therefore, we removed that section from the motor test code. 
 
@@ -444,6 +446,9 @@ void leftMotor(int motorSpeed)                        //function for driving the
   analogWrite(PWMB, abs(motorSpeed));                 //now that the motor direction is set, drive it at the entered speed
 }
 ```
+<p align="center">
+*The Part Two motor testing code with the switch sections removed.* </p>
+
 Using this code, we were able to verify that both motors worked and could turn forwards, backwards, and in opposite directions to each other.
 
 Next, our goal was to be able to send commands to the serial port to move both motors with at least 3 different speeds while stopping if the distance read by the sensor was less than 10 cm. We chose to do this by having the user input a string of `"direction[space]speed[space]"`, where the program would take this string, split it up into separate direction and speed strings, and then assign a motor direction and speed based on these string identities. In order to make sure that the motors would only run at a sensed distance of over 10 cm, we replaced the `if(true)` statement in the motor test code with an 'if(distance > 10)` statement, meaning that the loop would only run if the sensors detected the robot was far enough away from the obstacle.
@@ -641,6 +646,8 @@ if (speedInput == "fast")                           //if user inputs fast, set s
       return newMotor;
 }
 ```
+<p align="center">
+*The unfinished integration of the code from parts one and two, as it was at the end of class.* </p>
 
 In order to convert the second string segment into a readable motor speed, we also created a function with an if-elseif statement at the very end where the function-specific variable `newMotor` would be set to different values depending on the contents of `speedInput` (the speed section of the string). This variable `newMotor` would then be called in the main loop by ` motor = decSpeed(speedInput);`, setting the main code variable `motor` equal to the numerical motor value, and using this variable as the speed in the if-elseif statement that reads the motor direction and outputs motor behavior. 
 
@@ -661,6 +668,6 @@ These specific errors caused us to believe that our issues were somewhere with t
 
 
 # Conclusion
-In summary, there was much to be gained from this lab experience-wise. While we did not technically finish all of the tasks at hand in the time frame, this was an opportunity to troubleshoot code and circuit issues. This will also help us avoid similar mistakes if we need to make similar circuits in the future. Lab 6 allowed us to gain familiarity with sensor and motor components as well as code. 
+In summary, there was much to be gained from this lab experience-wise. While we did not technically finish all of the tasks at hand in the time frame, we learned about how to control motors and display sensor readings in Arduino IDE, and this was an opportunity to practice troubleshooting code and circuit issues. This experience will help us resolve similar mistakes if we need to make similar circuits in the future, and allowed us to gain familiarity with sensor and motor components that we may need to use in the future as well. 
 
 
