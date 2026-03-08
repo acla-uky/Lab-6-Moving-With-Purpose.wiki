@@ -241,8 +241,12 @@ void leftMotor(int motorSpeed)                        //function for driving the
   analogWrite(PWMB, abs(motorSpeed));                 //now that the motor direction is set, drive it at the entered speed
 }
 ```
-<p align="center">
-*Code given to test the motor in Part Two* </p>
+ <p align="center">
+ <em> Code given to test the motor in Part Two </em>
+<br>
+</p>
+
+
 
 This code was then modified so that commands could be sent for certain speeds and directions that we had chosen. 
 
@@ -289,8 +293,11 @@ void loop() {
 }
 
 ```
-<p align="center">
-*The Part One code with edited digital pins.* </p>
+ <p align="center">
+ <em> The Part One code with edited digital pins. </em>
+<br>
+</p>
+
 Using this code, we were able to successfully observe a live feed of changing distances in the serial monitor.
 
 Next, we constructed the motor portion of the circuit with the motor driver and two motors. 
@@ -447,7 +454,9 @@ void leftMotor(int motorSpeed)                        //function for driving the
 }
 ```
 <p align="center">
-*The Part Two motor testing code with the switch sections removed.* </p>
+ <em> The Part Two motor testing code with the switch sections removed. </em>
+<br>
+</p>
 
 Using this code, we were able to verify that both motors worked and could turn forwards, backwards, and in opposite directions to each other.
 
@@ -647,7 +656,9 @@ if (speedInput == "fast")                           //if user inputs fast, set s
 }
 ```
 <p align="center">
-*The unfinished integration of the code from parts one and two, as it was at the end of class.* </p>
+ <em> The unfinished integration of the code from parts one and two, as it was at the end of class. </em>
+<br>
+</p>
 
 In order to convert the second string segment into a readable motor speed, we also created a function with an if-elseif statement at the very end where the function-specific variable `newMotor` would be set to different values depending on the contents of `speedInput` (the speed section of the string). This variable `newMotor` would then be called in the main loop by ` motor = decSpeed(speedInput);`, setting the main code variable `motor` equal to the numerical motor value, and using this variable as the speed in the if-elseif statement that reads the motor direction and outputs motor behavior. 
 
