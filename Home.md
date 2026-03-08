@@ -46,7 +46,7 @@ void loop() {
   delay(100);
 }
 
-```
+``` 
 ORIGINAL MOTOR TEST CODE FROM ARDUINO SITE
 ```c++
 /*
@@ -408,7 +408,7 @@ void leftMotor(int motorSpeed)                        //function for driving the
 ```
 Using this code, we were able to verify that both motors worked and could turn forwards, backwards, and in opposite directions to each other.
 
-Next, our goal was to be able to send commands to the serial port to move both motors with at least 3 different speeds while stopping if the distance read by the sensor was less than 10 cm. We chose to do this by having the user input a string of `"direction[space]speed[space]", where the program would take this string, split it up into separate direction and speed strings, and then assign a motor direction and speed based on these string identities. In order to make sure that the motors would only run at a sensed distance of over 10 cm, we replaced the `if(true)` statement in the motor test code with an 'if(distance > 10)` statement, meaning that the loop would only run if the sensors detected the robot was far enough away from the obstacle.
+Next, our goal was to be able to send commands to the serial port to move both motors with at least 3 different speeds while stopping if the distance read by the sensor was less than 10 cm. We chose to do this by having the user input a string of `"direction[space]speed[space]"`, where the program would take this string, split it up into separate direction and speed strings, and then assign a motor direction and speed based on these string identities. In order to make sure that the motors would only run at a sensed distance of over 10 cm, we replaced the `if(true)` statement in the motor test code with an 'if(distance > 10)` statement, meaning that the loop would only run if the sensors detected the robot was far enough away from the obstacle.
 
 
 UNFINISHED CODE THAT DIDN'T WORK
@@ -605,23 +605,26 @@ if (speedInput == "fast")                           //if user inputs fast, set s
       return newMotor;
 }
 ```
-In order to convert the second string segment into a readable motor speed, we created a function with an if-elseif statement at the very end where the function-specific variable `newMotor` would be set to different values depending on the contents of `speedInput` (the speed section of the string). This variable `newMotor` would then be called in the main loop by ` motor = decSpeed(speedInput);`, setting the main code variable `motor` equal to the numerical motor value, and using this variable as the speed in the if-elseif statement that reads the motor direction and outputs motor behavior. 
-
-While this logic of reading the string, converting it into a motor value in a function, and then calling it as a variable in the main function should be sound, our group was unable to get this code to work during the lab time, and the code as shown above is as far as we got. While it was able to read distances and output them in the serial monitor, we had trouble actually getting the motors to move. We suspect that this is due to some kind of nested bracket issue that is responsible for the code not being read correctly. For debugging purposes, we put several string outputs to the serial monitor in order to diagnose which parts of the code were actually being executed. While we were trying to fix the code, we reached several different states of failure to complete the objective, including but not limited to:
-- the serial monitor not registering user inputs at all and only showing a scrolling line of read distances
-- the code not assigning a motor speed or direction even when the serial monitor acknowledged the correct speedInput and botDirection strings
-- the motor speed being set to 0 even when the serial monitor acknowledged the speedInput string as being fast, medium, or slow
-
-These specific errors caused us to believe that our issues were somewhere with the logic, as it was clear that certain parts of the code were just not connecting in the way that we had intended, and there was likely some issue with brackets or failing to complete an if-elseif statement.
+While this logic of reading the string, converting it into a motor value in a function, and then calling it as a variable in the main function should be sound, our group was unable to get this code to work during the lab time, and the block shown above is as far as we got.
 
 # Discussion
 
-Resolution of sensing system
-How precise is it?
+When using the sensing system to calculate distances to an obstacle, we found that the output was constrained by 2 decimal places and measured in centimeters, meaning that the resolution of the sensing system was .1mm. After moving the obstacle by one millimeter by using a ruler, we were able to observe that the accuracy of the sensing system was far less than its actual decimal-place constraint, with the serial monitor reading a one millimeter change in difference as a .34 centimeter one. Even while the sensor and the obstacle were being held completely still, the distance value oscillated between 9.54 and 9.42, indicating that the distance readings are not very precise on the millimeter scale. However, these reading fluctuations did not impact the system's ability to reasonably determine distance on the centimeter scale, meaning that we would be able to use this device for measuring larger values later in the lab, such as making the robot stop moving 10 cm from an obstacle. If this distance was 10 millimeters, though, we would have needed a system that could more accurately and precisely discern distances at that small spacial scale.
 
-Minimum speed of motors to move forward
+When testing the motors, the minimum speed number in the ` ` statement that would move the motors was 130.
 
-Explain that we ran out of time before the code worked, describe code.
+Our main issue in this lab was debugging the final code that would allow the user to input direction and speed as a string and output them as motor behaviors. In order to convert the second string segment into a readable motor speed, we created a function with an if-elseif statement at the very end where the function-specific variable `newMotor` would be set to different values depending on the contents of `speedInput` (the speed section of the string). This variable `newMotor` would then be called in the main loop by ` motor = decSpeed(speedInput);`, setting the main code variable `motor` equal to the numerical motor value, and using this variable as the speed in the if-elseif statement that reads the motor direction and outputs motor behavior. 
+
+While this program was able to read distances and output them in the serial monitor, we had trouble actually getting the motors to move. We suspect that this is due to some kind of nested bracket issue that is responsible for the code not being read correctly. For debugging purposes, we put several string outputs to the serial monitor in order to diagnose which parts of the code were actually being executed. While we were trying to fix the code, we reached several different states of failure to complete the objective, including but not limited to:
+- The serial monitor not registering user inputs at all and only showing a scrolling line of read distances
+- The code not assigning a motor speed or direction even when the serial monitor acknowledged the correct speedInput and botDirection strings
+- The motor speed being set to 0 even when the serial monitor acknowledged the speedInput string as being fast, medium, or slow
+
+These specific errors caused us to believe that our issues were somewhere with the logic, as it was clear that certain parts of the code were just not connecting in the way that we had intended, and there was likely some issue with brackets or failing to complete an if-elseif statement.
+
+
+
+
 
 
 # Conclusion
