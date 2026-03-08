@@ -246,7 +246,7 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 This code was then modified so that commands could be sent for certain speeds and directions that we had chosen. 
 
-Lastly, we tried to integrate the two sets of code so that too close of a distance would stop the running motors without an additional command. Due to lack of time, we did not fully finish this step. More comments will be made about this process on the next lab report.
+Lastly, we tried to integrate the two sets of code so that too close of a distance would stop the running motors without an additional command. Due to multiple troubleshooting issues and eventually running out of time, we did not fully finish this step. More comments will be made about this process on the next lab report.
 
 # Results
 
