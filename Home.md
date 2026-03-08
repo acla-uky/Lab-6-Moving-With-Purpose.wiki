@@ -1,5 +1,5 @@
 Welcome to the Lab-6-Moving-With-Purpose wiki!
-# Laboratory Report for Lab 5 of BAE305 Spring 2026
+# Laboratory Report for Lab 6 of BAE305 Spring 2026
 # Lab 6 – Moving with Purpose: Sensing and Mobility for Basic Robot Applications
 By: Ada Lasley and Allison Lundy
 
