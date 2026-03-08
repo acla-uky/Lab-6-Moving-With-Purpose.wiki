@@ -11,13 +11,13 @@ The purpose of this lab was to familiarize ourselves with sensor-based equipment
 First, we had to build a working circuit with an ultrasonic sensor. The circuit we made was based on the diagram provided in the lab manual as shown below. 
 
 <p align="center">
-<img width="230" height="104" alt="Screenshot 2026-03-08 at 2 22 05 PM" src="https://github.com/user-attachments/assets/90450385-22be-46d9-bdc7-c759758dd07d" />
+<img width="330" height="204" alt="Screenshot 2026-03-08 at 2 22 05 PM" src="https://github.com/user-attachments/assets/90450385-22be-46d9-bdc7-c759758dd07d" />
 <br>
   <em>
   <br> Image 1. Reference Circuit 1 diagram </em>
 </p>
 
-Having a functional circuit, we were able to connect the redBoard to ArduinoIDE and begin seeing how the sensor worked. Through the serial monitor display and code (given below) that was provided by <em> Arduino Project Hub </em>, we were able to see the resolution of the system and compare the readings to truly measured values.  
+Having a functional circuit, we were able to connect the redBoard to ArduinoIDE and begin seeing how the sensor worked. Through the serial monitor display and code (given below) that was provided by <em> Arduino Project Hub </em>, we were able to see the resolution of the system and compare the readings to truly measured values. The measured values were obtained by placing a solid object in front of the sensor at a known distance away. This method can be seen in image 2. 
 
 ```c++
 /*
@@ -59,17 +59,25 @@ void loop() {
 <br>
 </p>
 
+<p align="center">
+<img width="516" height="354" alt="Screenshot 2026-03-08 at 3 12 34 PM" src="https://github.com/user-attachments/assets/a7b4857f-5274-413a-bbf1-781af031968b" />
+<br>
+  <em>
+  <br> Image 2. Method for gathering known distances </em>
+</p>
+
 Then, we added on to the original circuit by adding a set of motors. A reference circuit can be seen below; however, we built our circuit excluding the sliding switch and with the redBoard connected to pins 6 and 7. 
 
 <p align="center">
 <img width="466" height="371" alt="Screenshot 2026-03-08 at 2 53 25 PM" src="https://github.com/user-attachments/assets/c4290be7-d013-4211-afdf-d7ac4639c798" />
 <br> 
 <em> 
-<br> Image 2. Circuit 2 (motors) reference diagram </em>
+<br> Image 3. Circuit 2 (motors) reference diagram </em>
 </p>
 
 
 Once this circuit was built, the code (shown below) given by <em> SparkFun Electronic </em> was used to test the functionality of the motors separate from the ultrasonic sensor. 
+
 
 ```c++
 /*
