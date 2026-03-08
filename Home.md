@@ -5,7 +5,7 @@ By: Ada Lasley and Allison Lundy
 
 Submitted 3-9-2026
 # Introduction
-The purpose of this lab was to familiarize ourselves with sensor-based equipment. This was completed with two different circuits. One allowed for the function of the sensor to be seen through a serial monitor only while the other had a physical aspect of two motors for visualization. This lab allowed us to practice with code as well as the circuit components mentioned even though it was not finished in lab time. 
+The purpose of this lab was to familiarize ourselves with sensor-based equipment, motors, and integration. This was completed with two different circuits. One allowed for the function of the sensor to be seen through a serial monitor only while the other had a physical aspect of two motors for visualization. This lab allowed us to practice with code as well as the circuit components mentioned even though it was not finished in lab time. 
 
 # Methods/Tests
 First, we had to build a working circuit with an ultrasonic sensor. The circuit we made was based on the diagram provided in the lab manual as shown below. 
