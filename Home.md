@@ -14,7 +14,7 @@ First, we had to build a working circuit with an ultrasonic sensor. The circuit 
 <img width="330" height="204" alt="Screenshot 2026-03-08 at 2 22 05 PM" src="https://github.com/user-attachments/assets/90450385-22be-46d9-bdc7-c759758dd07d" />
 <br>
   <em>
-  <br> Image 1. Reference Circuit 1 diagram </em>
+  <br> Image 1. Reference Circuit 1 diagram from lab manual </em>
 </p>
 
 Having a functional circuit, we were able to connect the redBoard to ArduinoIDE and begin seeing how the sensor worked. Through the serial monitor display and code (given below) that was provided by <em> Arduino Project Hub </em>, we were able to see the resolution of the system and compare the readings to truly measured values. The measured values were obtained by placing a solid object in front of the sensor at a known distance away. This method can be seen in image 2. 
@@ -66,13 +66,13 @@ void loop() {
   <br> Image 2. Method for gathering known distances </em>
 </p>
 
-Then, we added on to the original circuit by adding a set of motors. A reference circuit can be seen below; however, we built our circuit excluding the sliding switch and with the redBoard connected to pins 6 and 7. 
+Then, we added on to the original circuit by adding a set of motors. A reference circuit given in the lab manual can be seen below; however, we built our circuit excluding the sliding switch and with the redBoard connected to pins 6 and 7. 
 
 <p align="center">
 <img width="466" height="371" alt="Screenshot 2026-03-08 at 2 53 25 PM" src="https://github.com/user-attachments/assets/c4290be7-d013-4211-afdf-d7ac4639c798" />
 <br> 
 <em> 
-<br> Image 3. Circuit 2 (motors) reference diagram </em>
+<br> Image 3. Circuit 2 (motors) reference diagram provided in the lab manual</em>
 </p>
 
 
